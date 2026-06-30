@@ -1,0 +1,49 @@
+{% extends "meetups/base/base.html" %}
+{% load static %}
+
+{% block site_css %}
+    <link rel="stylesheet" href="{% static "meetups/styles/meetup-details.css" %}">
+{% endblock %}
+
+{% block main_heading %}
+    {{ meetup_title }}
+{% endblock %}
+
+{% block header_content %}
+    <p>This meetup will take place in {{ meetup_location }}</p>
+{% endblock %}
+
+{% block content %}
+    {% if meetup_not_found %}
+        <p>Meetup not found</p>
+    {% else %}
+    <main>
+        <article>   
+            <img id="main-image" src="{{ meetup_image }}" alt="{{ meetup_title }}">
+            <section id="location">
+                <h2>Meetup Location</h2>
+                <address>This meetup will take place in <span>{{ meetup_location }} ({{ meetup_address }})</span></address>
+            </section>
+            <section id="details">
+                <h2>What's This Meetup About?</h2>
+                <p>{{ meetup_description }}</p>
+                <footer>
+                    <p>Need more details? Please <a href="mailto:{{ meetup_organizer_email }}">contact the organizer</a> (but don't spam us ;-))</p>
+                </footer>
+            </section>
+            <section id="registration">
+                <h2>Join Us!</h2>
+                <form method="POST" action="{% url "meetup-detail" meetup_slug %}">
+                    {% csrf_token %}
+                    <ul>
+                        {{ form.as_ul }}
+                    </ul>
+                    <div id="registration-actions">
+                        <button type="submit">Register</button>
+                    </div>
+                </form>
+            </section>
+        </article>
+    </main>
+    {% endif %}
+{% endblock %}

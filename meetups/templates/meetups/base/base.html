@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Meetups{% endblock %}</title>
+    <link rel="stylesheet" href="{% static "meetups/styles/base.css" %}">
+    {% block site_css %}{% endblock %}
+    {% block extra_head %}{% endblock %}
+    {% block extra_scripts %}{% endblock %}
+</head>
+<body>
+    <header id="main-header">
+        <nav id="main-navigation">
+            <a href="/meetups" id="main-logo">DjangoMeetups</a>
+            <h1>{% block main_heading %}My Meetups{% endblock %}</h1>
+            {% block header_content %}{% endblock %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block footer %}
+    <footer id="main-footer">
+        <p>All rights reserved, &copy; 2026</p>
+    </footer>
+    {% endblock %}
+</body>
+</html>
